@@ -1,0 +1,10 @@
+{% component figure(src, ...args)%}
+<figure class="{% if args.position %}{{ args.position }}{% else -%} center {%- endif %}" >
+  <img src="{{ src | safe }}"{% if args.alt %} alt="{{ args.alt }}"{% endif %}{% if args.style %} style="{{ args.style }}"{% endif %} decoding="async" loading="lazy"/>
+  {% if args.caption %}
+  <figcaption class="{% if args.caption_position %}{{ args.caption_position }}{% else -%} center {%- endif %}"{% if args.caption_style %} style="{{ args.caption_style | safe }}"{% endif %}>
+  {{ args.caption | markdown() | safe }}
+  </figcaption>
+  {% endif %}
+</figure>
+{% endcomponent %}

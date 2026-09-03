@@ -1,0 +1,10 @@
+{% component img(src, ...args) %}
+{% if src %}
+  {# If the image's URL is internal to the site... #}
+  {% if src is not starting_with(pat="http") %}
+    {# ... then prepend the site's base URL to the image's URL. #}
+    {% set src = args.config.base_url ~ src %}
+  {% endif %}
+  <img src="{{ src | safe }}"{% if args.alt %} alt="{{ args.alt }}"{% endif %} class="{% if args.position %}{{ position }}{% else -%} center {%- endif %}" {%- if args.style %} style="{{ args.style | safe }}" {%- endif %} decoding="async" loading="lazy"/>
+{% endif %}
+{% endcomponent %}
