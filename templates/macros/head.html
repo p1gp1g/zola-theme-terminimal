@@ -28,42 +28,42 @@
 
 
 {# Extra Meta tags for OpenGraph and Twitter cards #}
-{% component open_graph(config) %}
-{%- if page %}
-{%- set permalink = page.permalink %}
-{%- set title = <title page_title={page.title} main_title={config.title} config={config} /> %}
-{%- set description = page.description %}
+{% component open_graph(config, ...args) %}
+{%- if args.page %}
+{%- set permalink = args.page.permalink %}
+{%- set title = <title page_title={args.page.title} main_title={config.title} config={config} /> %}
+{%- set description = args.page.description %}
 {%- set type = "article" %}
-{%- if page.extra and page.extra.og_image %}
-    {%- if page.colocated_path %}
-        {%- set og_image = page.path ~ page.extra.og_image %}
+{%- if args.page.extra and args.page.extra.og_image %}
+    {%- if args.page.colocated_path %}
+        {%- set og_image = args.page.path ~ args.page.extra.og_image %}
     {%- else %}
-        {%- set og_image = page.extra.og_image %}
+        {%- set og_image = args.page.extra.og_image %}
     {% endif %}
 {%- elif config.extra.default_og_image %}
     {%- set og_image = config.extra.default_og_image %}
 {%- endif %}
-{%- elif section %}
-{%- set permalink = section.permalink %}
-{%- set title = <title page_title={section.title} main_title={config.title} config={config} /> %}
-{%- set description = section.description | default(value=config.description) %}
+{%- elif args.section %}
+{%- set permalink = args.section.permalink %}
+{%- set title = <title page_title={args.section.title} main_title={config.title} config={config} /> %}
+{%- set description = args.section.description | default(value=config.description) %}
 {%- set type = "website" %}
-{%- if section.extra and section.extra.og_image %}
-    {%- set og_image = section.extra.og_image %}
+{%- if args.section.extra and args.section.extra.og_image %}
+    {%- set og_image = args.section.extra.og_image %}
 {%- elif config.extra.default_og_image %}
     {%- set og_image = config.extra.default_og_image %}
 {%- endif %}
 {%- else %}
 {# For 404 and taxonomy pages #}
-{%- if taxonomy %}
-    {% if term %}
-        {%- set permalink = term.permalink %}
-        {%- set title = <title page_title={term.name} main_title={config.title} config={config} /> %}
-        {%- set description = "All posts tagged " ~ term.name %}
+{%- if args.taxonomy %}
+    {% if args.term %}
+        {%- set permalink = args.term.permalink %}
+        {%- set title = <title page_title={args.term.name} main_title={config.title} config={config} /> %}
+        {%- set description = "All posts tagged " ~ args.term.name %}
     {% else %}
-        {%- set permalink = config.base_url ~ "/" ~ taxonomy.slug %}
-        {%- set title = <title page_title={taxonomy.name} main_title={config.title} config={config} /> %}
-        {%- set description = "All " ~ taxonomy.name %}
+        {%- set permalink = config.base_url ~ "/" ~ args.taxonomy.slug %}
+        {%- set title = <title page_title={args.taxonomy.name} main_title={config.title} config={config} /> %}
+        {%- set description = "All " ~ args.taxonomy.name %}
     {% endif %}
 {%- else %}
     {%- set permalink = config.base_url %}
