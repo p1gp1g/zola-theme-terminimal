@@ -94,4 +94,7 @@
     <meta property="twitter:domain" content="{{ config.base_url | replace(from="https://", to="") }}">
     <meta property="twitter:url" content="{{ permalink | safe }}">
 {% endif %}
+{% if config.extra.fediverse_creator %}
+    <meta name="fediverse:creator" content="{{ config.extra.fediverse_creator | safe }}">
+{% endif %}
 {% endcomponent open_graph %}
