@@ -5,8 +5,10 @@
 {%- endblock -%}
 
 {% block content %}
+    {{ <toc page={page} side={true} /> }}
     <div class="post">
         {{ <header page={page} /> }}
+        {{ <toc page={page} side={false} /> }}
         {{ <content page={page} summary={false} show_only_description={false} config={config} /> }}
         {{ <earlier_later page={page} config={config} /> }}
     </div>
