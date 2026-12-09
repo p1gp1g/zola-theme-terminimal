@@ -29,3 +29,23 @@ blockquote {
 figure {
   border: 2px solid var(--border-color);
 }
+
+.post-content > h1, h2 {
+  padding: 15px 0;
+  background:
+    repeating-linear-gradient(
+      to right,
+      var(--border-color) 0 6px,
+      transparent 6px 12px
+    )
+    bottom left / var(--border-length) 2px no-repeat;
+}
+.post-content > h1 {
+  --border-length: 80%;
+}
+.post-content > h2 {
+  --border-length: 50%;
+}
+.post-content > h3 {
+  padding-top: 15px;
+}
