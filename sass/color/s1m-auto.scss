@@ -1,0 +1,31 @@
+:root {
+  @media (prefers-color-scheme: dark) {
+    --accent: #fa6f68;
+    --accent-alpha-70: #fa6f68d0;
+    --accent-alpha-20: #fa6f6833;
+    --accent-alpha-05: #fa6f6810;
+
+    --background: #101010;
+    --color: #f0f0f0;
+    --border-color: rgba(255,240,224,.125);
+
+    div.logo {
+      color: black;
+    }
+
+  }
+  @media (prefers-color-scheme: light) {
+    --accent: #de3d35;
+    --accent-alpha-70: #de3d35d0;
+    --accent-alpha-20: #de3d3533;
+    --accent-alpha-05: #de3d3510;
+
+    --background: white;
+    --color: #201030;
+    --border-color: rgba(0,0,16,.125);
+
+    div.logo {
+      color: white;
+    }
+  }
+}
